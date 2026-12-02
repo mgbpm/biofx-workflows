@@ -52,7 +52,7 @@ workflow T1kGenotypingWorkflow {
     output {
         File hla_bam         = select_first([FilterBamToHla.output_bam])
         File hla_bai         = select_first([FilterBamToHla.output_bai])
-        File hla_haplotypes      = select_first([ImputeHlaAlleles.genotype_tsv])
+        File hla_haplotypes  = select_first([ImputeHlaAlleles.genotype_tsv])
         File haplotype_pairs = select_first([PhaseHaplotypes.haplotype_pairs])
     }
 }
