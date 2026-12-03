@@ -1,59 +1,31 @@
 # RunPRS Workflow
 
-This orchestration workflow invokes two sub-workflows, which together
-compute raw and population-adjusted polygenic risk scores (PRS) for
-the samples mentioned in a query VCF file.  The first sub-workflow
-computes an adjustment model and the second workflows computes PRS,
-both raw and adjusted according to the adjustment model.
-
 ## Input Parameters
 
-| Type    | Name          | Req'd | Description | Default Value |
-| :---    | :---          | :---  | :---        | :--- |
-| File    | weights       | Yes   | a 3-column TSV file describing variants and their weights | |
-| File    | pca_variants  | Yes   | text file listing the variants for principal component analysis (PCA), one variant per line | |
-| File    | reference_vcf | Yes   | gz-compressed VCF file for reference population | |
-| String  | model_name    | Yes   | identifying label for the adjustment model | |
-| File    | query_vcf     | Yes   | gz-compressed VCF file of the samples to be scored | |
-| String  | query_name    | No    | identifying label for the query dataset | basename of query_vcf (minus the ".vcf.gz" extension) |
-| Boolean | norename      | No    | If `true`, do not run `HelperTasks.RenameChromosomes*` tasks | false |
-
-### Details
-<code>weights</code>
-The format for the weights file is three tab-separated columns, and a
-row of column headers.  (The workflow does not use the column headers
-at all.)  Each non-header row should consist of a variant identifier
-in the form &lt;CHROM&gt;:&lt;POS&gt;:&lt;REF&gt;:&lt;ALT&gt;, the
-effect allele, and a weight (a floating point number).  As an example,
-below are the first few rows of a valid weights file (formatted for
-clarity).
-
-| variant_id    | effect_allele | effect_weight |
-| :---          | :---          |          ---: |
-| 1:752721:A:G  | A             | -3.117514e-05 |
-| 1:760912:C:T  | C             | -6.630655e-05 |
-| 1:887560:A:C  | A             | -1.508063e-05 |
-| 1:888659:T:C  | T             |  4.050415e-05 |
-| 1:998395:A:G  | A             |  1.338596e-04 |
-| 1:1030633:G:A | A             |  1.240169e-04 |
-
-<code>pca_variants</code>
-
-The format for the pca_variants file is one variant identifier per
-line, in the form &lt;CHROM&gt;:&lt;POS&gt;:&lt;REF&gt;:&lt;ALT&gt;.
-Only the sites that are specified in this file and that also occur in
-the reference and query VCFs will be used to train the adjustment
-model.
+| Type | Name | Req'd | Description | Default Value |
+| :--- | :--- | :--- | :--- | :--- |
+| File | query_vcf  | Yes | A gz-compressed VCF file of the samples to be scored | |
+| File | adjustment_model_manifest | Required to only score the input query VCF | Description of the computed model's parameters in JSON format |
+| Array[File] | variant_weights | Required if no model manifest is provided | 3-column TSV files describing variants and their weights | |
+| File | score_weights | Required to make a PRSmix model | Score weights for each PGS ID | |
+| File | pca_variants | Required if no model manifest is provided | Text file listing the variants for principal component analysis (PCA), one variant per line | |
+| File | ref_source | Required if no model manifest is provided | URL to location of reference VCF shards | |
+| File | ref_target | Required if no model manifest is provided | URL to use as temporary work space and to save the generated reference VCF | |
+| File | condition_code | Yes | Code for condition/disease related to the model and/or scores | |
+| Boolean | norename | No | If `true`, do not run `HelperTasks.RenameChromosomes*` tasks | false |
+| String | prs_docker_image | No | Docker image equipped with PRS scripts | "us-central1-docker.pkg.dev/mgb-lmm-gcp-infrast-1651079146/mgbpmbiofx/prs:20250515" |
+| String | ubuntu_docker_image | No | Ubunutu Docker image | "ubuntu:21.10" |
+| String | workspace | Yes | name of the Terra workspace where the workflow will be run | |
 
 ## Output Parameters
 
-| Type    | Name                      | When   | Description |
-| :---    | :---                      | :---   | :---        |
-| File    | adjustment_model_manifest | Always | description of the computed model's parameters in JSON format; (this file can be used as one of the inputs for the ScoreQueryVcf workflow) |
-| Boolean | converged                 | Always | whether the training of the adjustment model succeeded |
-| File    | raw_reference_scores      | Always | unadjusted PRS for the samples in the reference VCF |
-| File    | adjusted_reference_scores | Always | adjusted PRS for the samples in the reference VCF |
-| File    | raw_query_scores          | Always | unadjusted PRS for the samples in the query VCF |
-| File    | adjusted_query_scores     | Always | adjusted PRS for the samples in the query VCF |
-| File    | pc_projection             | Always | table of reference PC coordinates for the query samples (TSV) |
-| File    | pc_plot                   | Always | plot of the projection of the query samples' PRS onto the space of the first two reference PC (PNG) |
+| Type | Name | When | Description |
+| :--- | :--- | :--- | :--- |
+| File | raw_scores | Always | Unadjusted PRS for the samples in the query VCF |
+| File | mix_score | If PRSmix score is desired | Weighted average of PRS scores |
+| File | adjusted_scores | Always | Adjusted PRS single weights score or mix score for the samples in the query VCF |
+| File | model_manifest | If an input model manifest is not given | Description of the computed model's parameters in JSON format; (this file can be used as one of the inputs for the ScoreQueryVcf workflow) |
+| File | kept_pca_variants | If a model manifest is created | File listing the retained and renamed PCA variants |
+| Array[File] | renamed_variant_weights | If a model manifest is created | Weights files with renamed variant IDs |
+| File | reference_vcf | If a model manifest is created | Generated refernce VCF |
+| Array[File] | renamed_query_vcf | If a model manifest is created | Query VCF with renamed variant IDs |

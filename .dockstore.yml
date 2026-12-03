@@ -321,36 +321,31 @@ workflows:
         - Glimpse2SplitReference_*
   - name: PRSMakeAdjustmentModel
     subclass: WDL
-    primaryDescriptorPath: /workflows/prs/subwdls/MakeAdjustmentModelWorkflow.wdl
+    primaryDescriptorPath: /workflows/prs/main_wdls/MakeModelWorkflow.wdl
+    readMePath: /workflows/prs/main_wdls/MakeModelWorkflow.md
     filters:
       branches:
         - /.+/
       tags:
-        - PRS_*
-  - name: PRSScoreQueryVcf
-    subclass: WDL
-    primaryDescriptorPath: /workflows/prs/subwdls/ScoreQueryVcfWorkflow.wdl
-    filters:
-      branches:
-        - /.+/
-      tags:
-        - PRS_*
-  - name: PRSRunPRS
+        - PRS*
+  - name: RunPRS
     subclass: WDL
     primaryDescriptorPath: /workflows/prs/main_wdls/RunPRSWorkflow.wdl
+    readMePath: /workflows/prs/main_wdls/RunPRSWorkflow.md
     filters:
       branches:
         - /.+/
       tags:
-        - PRS_*
-  - name: PRSPreparePrsMixInputs
+        - PRS*
+  - name: PreparePrsInputs
     subclass: WDL
-    primaryDescriptorPath: /workflows/prs/main_wdls/PreparePrsMixInputsWorkflow.wdl
+    primaryDescriptorPath: /workflows/prs/main_wdls/PrepareInputsWorkflow.wdl
+    readMePath: /workflows/prs/main_wdls/PrepareInputsWorkflow.md
     filters:
       branches:
         - /.+/
       tags:
-        - PRS_*
+        - PRS*
   - name: PRSMixScoreWorkflow
     subclass: WDL
     primaryDescriptorPath: /workflows/prs/subwdls/MixScoreWorkflow.wdl
@@ -359,7 +354,7 @@ workflows:
       branches:
         - /.*[a-zA-Z0-9].*/
       tags:
-        - PRSMix_*
+        - PRS*
   - name: PRSOrchestrationWorkflow
     subclass: WDL
     primaryDescriptorPath: /workflows/prs/main_wdls/MixOrchestrationWorkflow.wdl
@@ -368,7 +363,7 @@ workflows:
       branches:
         - /.*[a-zA-Z0-9].*/
       tags:
-        - PRSMix_*
+        - PRS*
   - name: PRSAdjustScoreWorkflow
     subclass: WDL
     primaryDescriptorPath: /workflows/prs/subwdls/AdjustScoreWorkflow.wdl
@@ -377,7 +372,7 @@ workflows:
       branches:
         - /.*[a-zA-Z0-9].*/
       tags:
-        - PRSMix_*
+        - PRS*
   - name: PRSRawScoreWorkflow
     subclass: WDL
     primaryDescriptorPath: /workflows/prs/subwdls/RawScoreWorkflow.wdl
@@ -386,11 +381,11 @@ workflows:
       branches:
         - /.*[a-zA-Z0-9].*/
       tags:
-        - PRSMix_*
-  - name: PRSMixModelWorkflow
+        - PRS*
+  - name: PRSCreateWeightsWorkflow
     subclass: WDL
-    primaryDescriptorPath: /workflows/prs/main_wdls/MakeMixModelWorkflow.wdl
-    readMePath: /workflows/prs/main_wdls/MakeMixModelWorkflow.md
+    primaryDescriptorPath: /workflows/prs/main_wdls/CreateWeightsFiles.wdl
+    readMePath: /workflows/prs/main_wdls/CreateWeightsFiles.md
     filters:
       branches:
         - /.*[a-zA-Z0-9].*/
