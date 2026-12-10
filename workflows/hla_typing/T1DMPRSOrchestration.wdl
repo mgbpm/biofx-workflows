@@ -63,8 +63,8 @@ workflow T1dmPrsWorkflow {
         input:
             input_sample      = input_cram,
             input_sample_idx  = input_crai,
-            hla_intervals     = select_first([hla_intervals]),
-            google_project_id = select_first([google_project_id])
+            hla_intervals     = hla_intervals,
+            google_project_id = google_project_id
     }
 
     call HLATasks.ScoreHaplotypesTask as ScoreHlaHaplotypes {
