@@ -149,7 +149,7 @@ task PhasingTask {
 
         join_tab() { local IFS=$'\t'; printf '%s\n' "$*"; }
 
-        # Look up an allele's code in the table; exit status 1 if not found.
+        # Look up an allele's code in the table
         lookup_code() {
             awk -F'\t' -v a="$1" '
                 { gsub(/\r/, ""); gsub(/^[ \t]+|[ \t]+$/, "", $1); gsub(/^[ \t]+|[ \t]+$/, "", $2) }
@@ -169,7 +169,7 @@ task PhasingTask {
             fi
 
             if [[ "$allele" == "." ]] || (( quality <= 0 )); then
-                codes+=("-1")
+                codes+=("?")
                 return
             fi
 
@@ -177,8 +177,8 @@ task PhasingTask {
             if code=$(lookup_code "$code_key"); then
                 codes+=("$code")
             else
-                echo "Warning: $allele not found in allele code table; writing -1 as allele" >&2
-                codes+=("-1")
+                echo "Warning: $allele not found in allele code table; writing ? as allele" >&2
+                codes+=("?")
             fi
         }
 
@@ -207,12 +207,12 @@ task PhasingTask {
             codes=()
             case "$allele_count" in
                 0)
-                    codes=("-1" "-1")
+                    codes=("?" "?")
                     ;;
                 1)
                     add_allele_code "$allele1" "$quality1"
-                    if [[ "${codes[0]}" == "-1" ]]; then
-                        codes+=("-1")
+                    if [[ "${codes[0]}" == "?" ]]; then
+                        codes+=("?")
                     else
                         codes+=("${codes[0]}")
                     fi
