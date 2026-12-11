@@ -169,7 +169,7 @@ task PhasingTask {
             fi
 
             if [[ "$allele" == "." ]] || (( quality <= 0 )); then
-                codes+=("?")
+                codes+=("-1")
                 return
             fi
 
@@ -177,8 +177,8 @@ task PhasingTask {
             if code=$(lookup_code "$code_key"); then
                 codes+=("$code")
             else
-                echo "Warning: $allele not found in allele code table; writing ? as allele" >&2
-                codes+=("?")
+                echo "Warning: $allele not found in allele code table; writing -1 as allele" >&2
+                codes+=("-1")
             fi
         }
 
@@ -207,12 +207,12 @@ task PhasingTask {
             codes=()
             case "$allele_count" in
                 0)
-                    codes=("?" "?")
+                    codes=("-1" "-1")
                     ;;
                 1)
                     add_allele_code "$allele1" "$quality1"
-                    if [[ "${codes[0]}" == "?" ]]; then
-                        codes+=("?")
+                    if [[ "${codes[0]}" == "-1" ]]; then
+                        codes+=("-1")
                     else
                         codes+=("${codes[0]}")
                     fi
