@@ -92,12 +92,9 @@ task GDHOutputParserTask {
         File? genotyping_vcf
         File? genotyping_bed_file
         String reference_build
-        String oms_query = "Y"
         File portable_db_file
         String report_basename = sub(basename(gdh_output_file), "\\.(json|json.gz|JSON|JSON.GZ|txt.gz|txt|TXT.GZ|TXT)$", "")
         String filter_name_or_code
-        String gcp_project_id
-        String workspace_name
         String gdh_parser_image
     }
 
@@ -105,16 +102,8 @@ task GDHOutputParserTask {
 
         set -uexo pipefail
 
-        # Setup OMS client config
-        OMS_PARAM=""
-        if [ "~{oms_query}" == "Y" ]; then
-            $MGBPMBIOFXPATH/biofx-orchestration-utils/bin/get-client-config.sh \
-                -p ~{gcp_project_id} -w ~{workspace_name} -n oms > oms-client-config.json
-            OMS_PARAM="--oms-config oms-client-config.json"
-        fi
-
         # Run the parser
-        gdh-output-parser $OMS_PARAM \
+        gdh-output-parser \
             --input-file "~{gdh_output_file}" \
             --genotyping_vcf "~{genotyping_vcf}" \
             --genotyping_bed "~{genotyping_bed_file}" \

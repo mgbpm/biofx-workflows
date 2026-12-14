@@ -36,12 +36,9 @@ Parses GDH filter output into human-readable report formats (text and Excel).
 * File? genotyping_vcf - optional - the output from the genotyping workflow (if applicable)
 * File? genotyping_bed_file - optional - the ROI file used for the genotyping workflow (if applicable)
 * String reference_build - required - the reference genome build
-* String oms_query - optional - whether to query OMS for additional information, defaults to "Y"
 * File portable_db_file - required - the portable database file containing gene information
 * String report_basename - optional - the basename for the output report files, defaults to the input file name with extensions removed
 * String filter_name_or_code - required - the name or code of the filter that was applied
-* String gcp_project_id - required - the GCP project to fetch secrets from
-* String workspace_name - required - the name of the current workspace (for secret retrieval)
 * String gdh_parser_image - required - the Docker image name:tag for the GDH parser
 
 ## Output Parameters

@@ -476,12 +476,9 @@ workflow BgwgsWorkflow {
             genotyping_vcf = GenotypingWorkflowAlias.annotated_vcf_file,
             genotyping_bed_file = genotyping_roi_bed,
             reference_build = reference_build,
-            oms_query = "Y",
             portable_db_file = portable_db_file,
             filter_name_or_code = filter_name_or_code,
             report_basename = "~{subject_id}_~{sample_id}_~{filter_name_or_code}",
-            gcp_project_id = gcp_project_id,
-            workspace_name = workspace_name,
             gdh_parser_image = gdh_parser_image
     }
     if (defined(GDHOutputParserTask.parsed_report)) {
