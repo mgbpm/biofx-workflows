@@ -91,7 +91,6 @@ task GDHOutputParserTask {
         File gdh_output_file
         File? genotyping_vcf
         File? genotyping_bed_file
-        String reference_build
         File portable_db_file
         String report_basename = sub(basename(gdh_output_file), "\\.(json|json.gz|JSON|JSON.GZ|txt.gz|txt|TXT.GZ|TXT)$", "")
         String filter_name_or_code
@@ -111,7 +110,6 @@ task GDHOutputParserTask {
             --excel-output "~{report_basename}.xlsm" \
             --empty-excel-output "~{report_basename}.xlsx" \
             --gene-info-db "~{portable_db_file}" \
-            --build "~{reference_build}" \
             --sample-id-template "{LMM-ACCESSION-ID}_{LMM-SAMPLE-ID}_~{filter_name_or_code}"
     >>>
 

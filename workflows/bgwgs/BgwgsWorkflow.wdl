@@ -475,7 +475,6 @@ workflow BgwgsWorkflow {
             gdh_output_file = GDHIngestAndFilterTask.matching_variants,
             genotyping_vcf = GenotypingWorkflowAlias.annotated_vcf_file,
             genotyping_bed_file = genotyping_roi_bed,
-            reference_build = reference_build,
             portable_db_file = portable_db_file,
             filter_name_or_code = filter_name_or_code,
             report_basename = "~{subject_id}_~{sample_id}_~{filter_name_or_code}",
