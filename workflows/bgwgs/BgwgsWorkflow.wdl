@@ -48,182 +48,108 @@ workflow BgwgsWorkflow {
         File? dbsnp_vcf
         File? dbsnp_vcf_index
         # variant calling inputs
-        File? scattered_calling_intervals_list
+        File? scattered_calling_intervals_list = "gs://lmm-reference-data/scattered_calling_intervals/hg38_wgs_scattered_calling_intervals.txt"
         # depth of coverage inputs
-        File cov_roi_bed = "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed"
+        File cov_roi_bed = "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_bed/coverage.bed"
         Array[RoiAndRefGeneFilePair?] cov_roi_genes = [
             {
-                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/roi0.bed",
-                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene0.txt",
-                "ref_gene_idx": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene0.txt.idx"
+                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/roi0.bed",
+                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/refgene0.txt"
             },
             {
-                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/roi1.bed",
-                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene1.txt",
-                "ref_gene_idx": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene1.txt.idx"
+                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/roi1.bed",
+                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/refgene1.txt"
             },
             {
-                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/roi10.bed",
-                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene10.txt",
-                "ref_gene_idx": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene10.txt.idx"
+                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/roi2.bed",
+                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/refgene2.txt"
             },
             {
-                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/roi11.bed",
-                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene11.txt",
-                "ref_gene_idx": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene11.txt.idx"
+                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/roi3.bed",
+                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/refgene3.txt"
             },
             {
-                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/roi12.bed",
-                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene12.txt",
-                "ref_gene_idx": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene12.txt.idx"
+                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/roi4.bed",
+                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/refgene4.txt"
             },
             {
-                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/roi13.bed",
-                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene13.txt",
-                "ref_gene_idx": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene13.txt.idx"
+                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/roi5.bed",
+                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/refgene5.txt"
             },
             {
-                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/roi14.bed",
-                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene14.txt",
-                "ref_gene_idx": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene14.txt.idx"
+                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/roi6.bed",
+                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/refgene6.txt"
             },
             {
-                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/roi15.bed",
-                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene15.txt",
-                "ref_gene_idx": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene15.txt.idx"
+                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/roi7.bed",
+                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/refgene7.txt"
             },
             {
-                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/roi16.bed",
-                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene16.txt",
-                "ref_gene_idx": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene16.txt.idx"
+                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/roi8.bed",
+                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/refgene8.txt"
             },
             {
-                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/roi17.bed",
-                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene17.txt",
-                "ref_gene_idx": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene17.txt.idx"
+                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/roi9.bed",
+                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/refgene9.txt"
             },
             {
-                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/roi18.bed",
-                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene18.txt",
-                "ref_gene_idx": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene18.txt.idx"
+                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/roi10.bed",
+                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/refgene10.txt"
             },
             {
-                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/roi19.bed",
-                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene19.txt",
-                "ref_gene_idx": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene19.txt.idx"
+                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/roi11.bed",
+                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/refgene11.txt"
             },
             {
-                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/roi2.bed",
-                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene2.txt",
-                "ref_gene_idx": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene2.txt.idx"
+                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/roi12.bed",
+                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/refgene12.txt"
             },
             {
-                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/roi20.bed",
-                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene20.txt",
-                "ref_gene_idx": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene20.txt.idx"
+                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/roi13.bed",
+                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/refgene13.txt"
             },
             {
-                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/roi21.bed",
-                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene21.txt",
-                "ref_gene_idx": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene21.txt.idx"
+                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/roi14.bed",
+                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/refgene14.txt"
             },
             {
-                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/roi22.bed",
-                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene22.txt",
-                "ref_gene_idx": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene22.txt.idx"
+                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/roi15.bed",
+                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/refgene15.txt"
             },
             {
-                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/roi24.bed",
-                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene24.txt",
-                "ref_gene_idx": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene24.txt.idx"
+                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/roi16.bed",
+                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/refgene16.txt"
             },
             {
-                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/roi25.bed",
-                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene25.txt",
-                "ref_gene_idx": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene25.txt.idx"
+                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/roi17.bed",
+                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/refgene17.txt"
             },
             {
-                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/roi26.bed",
-                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene26.txt",
-                "ref_gene_idx": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene26.txt.idx"
+                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/roi18.bed",
+                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/refgene18.txt"
             },
             {
-                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/roi27.bed",
-                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene27.txt",
-                "ref_gene_idx": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene27.txt.idx"
+                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/roi19.bed",
+                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/refgene19.txt"
             },
             {
-                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/roi29.bed",
-                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene29.txt",
-                "ref_gene_idx": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene29.txt.idx"
+                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/roi20.bed",
+                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/refgene20.txt"
             },
             {
-                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/roi3.bed",
-                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene3.txt",
-                "ref_gene_idx": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene3.txt.idx"
+                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/roi21.bed",
+                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/refgene21.txt"
             },
             {
-                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/roi30.bed",
-                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene30.txt",
-                "ref_gene_idx": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene30.txt.idx"
+                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/roi22.bed",
+                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/refgene22.txt"
             },
             {
-                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/roi31.bed",
-                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene31.txt",
-                "ref_gene_idx": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene31.txt.idx"
-            },
-            {
-                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/roi32.bed",
-                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene32.txt",
-                "ref_gene_idx": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene32.txt.idx"
-            },
-            {
-                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/roi34.bed",
-                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene34.txt",
-                "ref_gene_idx": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene34.txt.idx"
-            },
-            {
-                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/roi36.bed",
-                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene36.txt",
-                "ref_gene_idx": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene36.txt.idx"
-            },
-            {
-                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/roi4.bed",
-                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene4.txt",
-                "ref_gene_idx": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene4.txt.idx"
-            },
-            {
-                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/roi5.bed",
-                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene5.txt",
-                "ref_gene_idx": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene5.txt.idx"
-            },
-            {
-                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/roi6.bed",
-                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene6.txt",
-                "ref_gene_idx": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene6.txt.idx"
-            },
-            {
-                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/roi7.bed",
-                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene7.txt",
-                "ref_gene_idx": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene7.txt.idx"
-            },
-            {
-                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/roi8.bed",
-                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene8.txt",
-                "ref_gene_idx": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene8.txt.idx"
-            },
-            {
-                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/roi9.bed",
-                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene9.txt",
-                "ref_gene_idx": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene9.txt.idx"
-            },
-            {
-                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/roi97.bed",
-                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene97.txt",
-                "ref_gene_idx": "gs://lmm-reference-data/roi/clinicalROI_b38_padding2_withCHR_withM_2022-03-11.bed_splitoverlap/grp/refgene97.txt.idx"
+                "roi_bed": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/roi94.bed",
+                "ref_gene": "gs://lmm-reference-data/roi/clinicalROI_20250416/coverage_roi_genes/refgene94.txt"
             }
         ]
-        File cov_gene_names = "gs://lmm-reference-data/roi/HGNC_genenames_05272022.txt"
+        File cov_gene_names = "gs://lmm-reference-data/roi/HGNC_genenames_10312025.txt"
         String cov_docker_image = "us-central1-docker.pkg.dev/mgb-lmm-gcp-infrast-1651079146/mgbpmbiofx/coverage:20230630"
         String gatk3_docker_image = "broadinstitute/gatk3:3.7-0"
         # pgx inputs
