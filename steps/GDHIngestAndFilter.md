@@ -35,7 +35,6 @@ Parses GDH filter output into human-readable report formats (text and Excel).
 * File gdh_output_file - required - the GDH output file to parse (JSON or text format)
 * File? genotyping_vcf - optional - the output from the genotyping workflow (if applicable)
 * File? genotyping_bed_file - optional - the ROI file used for the genotyping workflow (if applicable)
-* String reference_build - required - the reference genome build
 * File portable_db_file - required - the portable database file containing gene information
 * String report_basename - optional - the basename for the output report files, defaults to the input file name with extensions removed
 * String filter_name_or_code - required - the name or code of the filter that was applied
