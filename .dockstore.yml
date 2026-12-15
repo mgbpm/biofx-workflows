@@ -506,3 +506,12 @@ workflows:
         - /.*[a-zA-Z0-9].*/
       tags:
         - FASTOutputParser_*
+  - name: LocalizeReblockGVCFandPush
+    subclass: WDL
+    primaryDescriptorPath: /workflows/joint_calling_exome/LocalizeReblockGVCFandPush.wdl
+    readMePath: /workflows/joint_calling_exome/LocalizeReblockGVCFandPush.md
+    filters:
+      branches:
+        - /.*[a-zA-Z0-9].*/
+      tags:
+        - LocalizeReblockGVCFandPush_*
