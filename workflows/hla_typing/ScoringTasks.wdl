@@ -82,6 +82,7 @@ task RawPrsTask {
                 header                           \
                 ignore-dup-ids                   \
                 list-variants                    \
+                no-mean-imputation               \
                 cols="${COLUMNS}"                \
             --memory ~{plink_memory}             \
             --new-id-max-allele-len 1000 missing \
