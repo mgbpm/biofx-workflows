@@ -37,6 +37,7 @@ workflow RunPrsWorkflow {
         }
 
         Boolean rename_done = true
+        File query_vcf_ = PrepareInputs.renamed_query_vcfs[0]
 
         if (defined(score_weights)) {
             call MakeModelWorkflow.MakeModelWorkflow as MakeMixModel {
@@ -45,7 +46,7 @@ workflow RunPrsWorkflow {
                     variant_weights = PrepareInputs.renamed_variant_weights,
                     pca_variants = select_first([PrepareInputs.kept_pca_variants]),
                     reference_vcf = PrepareInputs.reference_vcf,
-                    query_vcf = PrepareInputs.renamed_query_vcfs[0],
+                    query_vcf = query_vcf_,
                     score_weights = select_first([score_weights]),
                     norename = rename_done,
                     ubuntu_docker_image = ubuntu_docker_image
@@ -58,21 +59,20 @@ workflow RunPrsWorkflow {
                     variant_weights = PrepareInputs.renamed_variant_weights,
                     pca_variants = select_first([PrepareInputs.kept_pca_variants]),
                     reference_vcf = PrepareInputs.reference_vcf,
-                    query_vcf = PrepareInputs.renamed_query_vcfs[0],
+                    query_vcf = query_vcf_,
                     norename = rename_done,
                     ubuntu_docker_image = ubuntu_docker_image
             }
         }
     }
     File model = select_first([adjustment_model_manifest, MakeMixModel.model_manifest, MakeModel.model_manifest])
-    AdjustmentModelData model_data = read_json(model)
-    Boolean norename_ = select_first([rename_done, norename])
+    AdjustmentModelData model_data = read_json(model) 
 
     call RawScoreWorkflow.RawScoreWorkflow as RawScores {
         input:
-            input_vcf = select_first([model_data.query_file, query_vcf]),
+            input_vcf = select_first([query_vcf_, query_vcf]),
             adjustment_model_manifest = model,
-            norename = norename_
+            norename = select_first([rename_done, norename])
     }
 
     if (defined(model_data.score_weights)) {
